@@ -4,9 +4,6 @@ Feature backlog for TU-BTA. Items are grouped by area; nothing here is scheduled
 
 ## Done
 
-- [x] Comment and refactor the codebase for readability. 2026 pass: split the oversized screens into
-      layout/renderer/presenter collaborators, removed the duplicated tab paging and hold-to-repeat
-      blocks, regrouped packages and mixins, formatted the tree. See `docs/architecture.md`.
 - [x] Legacy Console tooltip textures
 - [x] Menu panorama, with the legacy version and time pickers
 - [x] Paper doll on the HUD corner, with size and linger options
