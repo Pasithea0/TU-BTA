@@ -14,6 +14,7 @@ import org.lwjgl.opengl.GL11;
 import useless.legacyui.gui.Draw;
 import useless.legacyui.gui.Panorama;
 import useless.legacyui.settings.LegacySettings;
+import useless.legacyui.settings.LogoStyle;
 
 import java.util.List;
 
@@ -22,18 +23,23 @@ public final class ConsoleScreens {
     public static final int BUTTON_HEIGHT = 20;
     public static final int BUTTON_PITCH = 24;
     public static final int PROMPT_AREA = 34;
-    public static final String LOGO_TEXTURE =
-            "/assets/legacyui/textures/gui/title/betterthanlegacy.png";
+    public static final String LOGO_TEXTURE = LogoStyle.TU_BTA.getTexturePath();
     public static final int LOGO_Y = 23;
 
     private ConsoleScreens() {}
+
+    /** Texture of the logo currently selected in the options page. */
+    public static String logoTexture() {
+        return LegacySettings.getLogoStyle().getTexturePath();
+    }
 
     public static int logoWidth() {
         return Math.round(256.0F * LegacySettings.getLogoScale());
     }
 
+    /** Height follows the selected artwork's own aspect, so no logo is stretched. */
     public static int logoHeight() {
-        return Math.round((float) logoWidth() * 139.0F / 569.0F);
+        return Math.round((float) logoWidth() / LegacySettings.getLogoStyle().getAspect());
     }
 
     public static int logoBottom() {
@@ -58,7 +64,7 @@ public final class ConsoleScreens {
     public static void drawLogo(Gui gui, int centerX, int y) {
         Minecraft.getMinecraft()
                 .textureManager
-                .loadTexture("/assets/legacyui/textures/gui/title/betterthanlegacy.png")
+                .loadTexture(logoTexture())
                 .bind();
         GL11.glTexParameteri(3553, 10242, 33071);
         GL11.glTexParameteri(3553, 10243, 33071);

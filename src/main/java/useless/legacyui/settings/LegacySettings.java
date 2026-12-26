@@ -8,6 +8,7 @@ import net.minecraft.client.option.OptionColor;
 import net.minecraft.client.option.OptionEnum;
 import net.minecraft.client.option.OptionFloat;
 import net.minecraft.client.option.OptionRange;
+import net.minecraft.core.lang.I18n;
 import net.minecraft.core.player.gamemode.Gamemodes;
 import net.minecraft.core.player.inventory.menu.MenuInventory;
 import net.minecraft.core.util.helper.Color;
@@ -203,6 +204,23 @@ public final class LegacySettings {
                                                     (mc, i18n, option) ->
                                                             Math.round(getLogoScale() * 100.0F)
                                                                     + "%"));
+    /**
+     * Which title logo the menus draw. A float slider over {@link LogoStyle} indices: the label
+     * snaps to the nearest style, so the slider moves in whole logos while staying one continuous
+     * control the options page already knows how to render.
+     */
+    public static final OptionFloat LOGO_STYLE =
+            (OptionFloat)
+                    GameSettings.register(
+                            (OptionFloat)
+                                    new OptionFloat("legacyui.logoStyle", 0.0F)
+                                            .withDisplayStringProvider(
+                                                    (mc, i18n, option) ->
+                                                            I18n.getInstance()
+                                                                    .translateKey(
+                                                                            "options.legacyui.logoStyle."
+                                                                                    + getLogoStyle()
+                                                                                            .getTranslationKey())));
     public static final OptionBoolean HIDE_TOASTS =
             (OptionBoolean) GameSettings.register(new OptionBoolean("legacyui.hideToasts", true));
     public static final OptionBoolean ENABLE_LEGACY_INTRO =
@@ -288,6 +306,17 @@ public final class LegacySettings {
         return 0.5F + (float) Math.round((Float) LOGO_SCALE.value * 20.0F) / 20.0F;
     }
 
+    public static LogoStyle getLogoStyle() {
+        LogoStyle[] styles = LogoStyle.values();
+        int index = Math.round((Float) LOGO_STYLE.value);
+        if (index < 0) {
+            index = 0;
+        } else if (index >= styles.length) {
+            index = styles.length - 1;
+        }
+        return styles[index];
+    }
+
     public static float getPaperDollScale() {
         return 0.5F + (float) Math.round((Float) PAPER_DOLL_SIZE.value * 20.0F) / 20.0F;
     }
@@ -324,6 +353,12 @@ public final class LegacySettings {
                     }
                 });
         LOGO_SCALE.addOnChangeCallback(
+                (mc, option) -> {
+                    if (mc.currentScreen != null) {
+                        mc.resize();
+                    }
+                });
+        LOGO_STYLE.addOnChangeCallback(
                 (mc, option) -> {
                     if (mc.currentScreen != null) {
                         mc.resize();

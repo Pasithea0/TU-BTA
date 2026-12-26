@@ -13,6 +13,7 @@ import net.minecraft.core.item.Items;
 import turniplabs.halplibe.util.ClientStartEntrypoint;
 
 import useless.legacyui.settings.LegacySettings;
+import useless.legacyui.settings.LogoStyle;
 
 public class GuiOptionsPageLegacy implements ClientStartEntrypoint {
     public static final OptionsPage LegacyUIPage =
@@ -63,6 +64,11 @@ public class GuiOptionsPageLegacy implements ClientStartEntrypoint {
                                             .withComponent(
                                                     new FloatOptionComponent(
                                                             LegacySettings.CONTAINER_SCALE))
+                                            .withComponent(
+                                                    new FloatOptionComponent(
+                                                            LegacySettings.LOGO_STYLE,
+                                                            0.0F,
+                                                            (float) (LogoStyle.values().length - 1)))
                                             .withComponent(
                                                     new FloatOptionComponent(
                                                             LegacySettings.LOGO_SCALE))
